@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -8,83 +8,89 @@
 
     <title>TaskFlow - Smart Task Management System</title>
 
-    <!-- Connect CSS file -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Main Container -->
     <div class="container">
 
         <!-- Sidebar -->
         <aside class="sidebar">
+
             <h1 class="logo">TaskFlow</h1>
 
             <nav>
-                <a href="#" class="active">Dashboard</a>
+                <a href="#dashboard" class="active">Dashboard</a>
                 <a href="#tasks">My Tasks</a>
+                <a href="#friends">Friends</a>
+                <a href="#rooms">Study Rooms</a>
                 <a href="#add-task">Add Task</a>
             </nav>
+
         </aside>
 
 
         <!-- Main Content -->
         <main class="main-content">
 
-            <!-- Header -->
-            <header>
-                <div>
-                    <h2>My Dashboard</h2>
-                    <p>Manage your tasks efficiently</p>
-                </div>
+            <!-- Dashboard -->
+            <section id="dashboard">
 
-                <button id="addTaskButton">+ Add New Task</button>
-            </header>
+                <header>
+                    <div>
+                        <h2>My Dashboard</h2>
+                        <p>Manage your tasks efficiently</p>
+                    </div>
+
+                    <button id="addTaskButton">+ Add New Task</button>
+                </header>
 
 
-            <!-- Statistics Cards -->
-            <section class="stats">
+                <!-- Statistics -->
+                <section class="stats">
 
-                <div class="card">
-                    <h3>Total Tasks</h3>
-                    <p id="totalTasks">0</p>
-                </div>
+                    <div class="card">
+                        <h3>Total Tasks</h3>
+                        <p id="totalTasks">0</p>
+                    </div>
 
-                <div class="card">
-                    <h3>Completed</h3>
-                    <p id="completedTasks">0</p>
-                </div>
+                    <div class="card">
+                        <h3>Completed</h3>
+                        <p id="completedTasks">0</p>
+                    </div>
 
-                <div class="card">
-                    <h3>Pending</h3>
-                    <p id="pendingTasks">0</p>
-                </div>
+                    <div class="card">
+                        <h3>Pending</h3>
+                        <p id="pendingTasks">0</p>
+                    </div>
 
-                <div class="card">
-                    <h3>Overdue</h3>
-                    <p id="overdueTasks">0</p>
-                </div>
+                    <div class="card">
+                        <h3>Study Rooms</h3>
+                        <p id="totalRooms">0</p>
+                    </div>
+
+                </section>
 
             </section>
 
 
-            <!-- Add Task Form -->
+            <!-- Add Task -->
             <section id="add-task" class="task-form-section">
 
-                <h2>Add New Task</h2>
+                <h2>Create New Task</h2>
 
                 <form id="taskForm">
 
-                    <input 
-                        type="text" 
-                        id="taskTitle" 
-                        placeholder="Enter task title" 
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="Enter task title"
                         required
                     >
 
-                    <textarea 
-                        id="taskDescription" 
+                    <textarea
+                        id="taskDescription"
                         placeholder="Enter task description"
                     ></textarea>
 
@@ -96,7 +102,6 @@
                             <input type="date" id="taskDate" required>
                         </div>
 
-
                         <div>
                             <label for="taskPriority">Priority</label>
 
@@ -106,7 +111,6 @@
                                 <option value="High">High</option>
                             </select>
                         </div>
-
 
                         <div>
                             <label for="taskCategory">Category</label>
@@ -122,20 +126,108 @@
                     </div>
 
 
-                    <button type="submit">Add Task</button>
+                    <!-- Assign Task -->
+                    <div>
+
+                        <label for="taskFriend">Assign Task To</label>
+
+                        <select id="taskFriend">
+
+                            <option value="Myself">Myself</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <button type="submit">Create Task</button>
 
                 </form>
 
             </section>
 
 
-            <!-- Task List -->
+            <!-- My Tasks -->
             <section id="tasks" class="task-list-section">
 
                 <h2>My Tasks</h2>
 
                 <div id="taskList">
-                    <p class="no-task">No tasks added yet.</p>
+
+                    <p class="no-task">
+                        No tasks added yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Friends -->
+            <section id="friends" class="task-list-section">
+
+                <h2>Friends</h2>
+
+                <div class="friend-form">
+
+                    <input
+                        type="text"
+                        id="friendName"
+                        placeholder="Enter friend's name"
+                    >
+
+                    <button id="addFriendButton">
+                        + Add Friend
+                    </button>
+
+                </div>
+
+
+                <div id="friendList">
+
+                    <p class="no-task">
+                        No friends added yet.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Study Rooms -->
+            <section id="rooms" class="task-list-section">
+
+                <h2>Study Rooms</h2>
+
+                <div class="room-actions">
+
+                    <button id="createRoomButton">
+                        + Create Study Room
+                    </button>
+
+                    <div class="join-room">
+
+                        <input
+                            type="text"
+                            id="roomCode"
+                            placeholder="Enter room code"
+                        >
+
+                        <button id="joinRoomButton">
+                            Join Room
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div id="roomList">
+
+                    <p class="no-task">
+                        No study rooms created yet.
+                    </p>
+
                 </div>
 
             </section>
@@ -145,8 +237,9 @@
     </div>
 
 
-    <!-- Connect JavaScript file -->
     <script src="script.js"></script>
 
 </body>
+
 </html>
+```
