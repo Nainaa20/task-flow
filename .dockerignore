@@ -1,0 +1,10 @@
+.git/
+.gitignore
+backend/
+node_modules/
+**/node_modules/
+.env
+.env.*
+**/.env
+**/.env.*
+hs_err_pid*.log

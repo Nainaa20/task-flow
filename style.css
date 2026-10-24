@@ -1,4 +1,7 @@
-/* Reset & Base Styles */
+/* =====================================================
+   RESET
+===================================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,9 +9,15 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
+
+/* =====================================================
+   BODY
+===================================================== */
+
 body {
-    background-color: #f4f6f9;
-    color: #333;
+    background: #f4f6f9;
+    color: #2c3e50;
+    transition: 0.3s;
 }
 
 .container {
@@ -16,164 +25,473 @@ body {
     min-height: 100vh;
 }
 
-/* Sidebar */
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
 .sidebar {
     width: 250px;
-    background-color: #2c3e50;
+    background: #2c3e50;
     color: white;
-    padding: 20px;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
 }
 
-.sidebar .logo {
-    font-size: 24px;
-    margin-bottom: 30px;
+.logo {
+    font-size: 28px;
     text-align: center;
     color: #3498db;
+}
+
+.sidebar-subtitle {
+    text-align: center;
+    color: #bdc3c7;
+    font-size: 12px;
+    margin: 8px 0 30px;
 }
 
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 6px;
 }
 
 .sidebar nav a {
     color: #ecf0f1;
     text-decoration: none;
     padding: 12px 15px;
-    border-radius: 6px;
+    border-radius: 8px;
     transition: 0.3s;
+    font-size: 14px;
 }
 
 .sidebar nav a:hover,
 .sidebar nav a.active {
-    background-color: #3498db;
+    background: #3498db;
 }
 
-/* Main Content */
+.sidebar-bottom {
+    margin-top: 30px;
+}
+
+#themeButton {
+    width: 100%;
+    padding: 11px;
+    background: #34495e;
+    border: none;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
 .main-content {
+    margin-left: 250px;
     flex: 1;
-    padding: 30px;
+    padding: 35px;
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 35px;
+}
+
+section {
+    scroll-margin-top: 25px;
 }
 
 header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
-header button {
-    background-color: #2ecc71;
+header h2 {
+    font-size: 28px;
+}
+
+header p {
+    color: #7f8c8d;
+    margin-top: 5px;
+}
+
+header button,
+form button[type="submit"] {
+    background: #3498db;
     color: white;
     border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
+    padding: 12px 18px;
+    border-radius: 7px;
     cursor: pointer;
     font-weight: bold;
 }
 
-/* Stats Cards */
+
+/* =====================================================
+   STATS
+===================================================== */
+
 .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
 .card {
     background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    text-align: center;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
 .card h3 {
     font-size: 14px;
     color: #7f8c8d;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .card p {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: bold;
-    color: #2c3e50;
 }
 
-/* Forms & Sections */
+
+/* =====================================================
+   DASHBOARD CARDS
+===================================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.dashboard-card,
 .task-form-section,
 .task-list-section {
     background: white;
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
 }
 
-.task-form-section h2,
-.task-list-section h2 {
-    margin-bottom: 20px;
+.dashboard-card h3 {
+    margin-bottom: 15px;
 }
+
+.score-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 10px solid #3498db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 15px auto;
+}
+
+.score-circle span {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.big-number {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #ecf0f1;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #2ecc71;
+    transition: 0.5s;
+}
+
+
+/* =====================================================
+   SMART RECOMMENDATION
+===================================================== */
+
+.smart-recommendation {
+    margin-top: 20px;
+    padding: 20px;
+    background: #eaf4ff;
+    border-left: 5px solid #3498db;
+    border-radius: 10px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.recommendation-icon {
+    font-size: 30px;
+}
+
+.smart-recommendation h3 {
+    margin-bottom: 5px;
+}
+
+
+/* =====================================================
+   SECTION HEADER
+===================================================== */
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.section-header a {
+    color: #3498db;
+    text-decoration: none;
+}
+
+.section-description {
+    color: #7f8c8d;
+    margin: 7px 0 20px;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
 
 form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 18px;
 }
 
 form input,
 form textarea,
-form select {
+form select,
+#taskFilter {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form input:focus,
+form textarea:focus,
+form select:focus {
+    border-color: #3498db;
 }
 
 .form-row {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 15px;
 }
 
-form button[type="submit"] {
-    background-color: #3498db;
-    color: white;
+.form-row label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+.secondary-button {
+    margin-top: 8px;
+    padding: 9px 14px;
+    background: #ecf0f1;
     border: none;
-    padding: 12px;
     border-radius: 6px;
-    font-size: 16px;
     cursor: pointer;
 }
 
-/* Tasks */
+
+/* =====================================================
+   SUBTASKS
+===================================================== */
+
+.subtask-input {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.subtask-input input {
+    flex: 1;
+}
+
+.subtask-input button {
+    width: 40px;
+    border: none;
+    background: #e74c3c;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   TASK CARDS
+===================================================== */
+
 .task-card {
     background: #f8f9fa;
     border: 1px solid #ddd;
     border-left: 5px solid #3498db;
-    padding: 15px;
-    border-radius: 6px;
-    margin-bottom: 10px;
+    padding: 18px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    transition: 0.2s;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
 }
 
 .task-card.completed {
     border-left-color: #2ecc71;
-    opacity: 0.7;
+    opacity: 0.65;
+}
+
+.task-card.overdue {
+    border-left-color: #e74c3c;
+}
+
+.task-card h3 {
+    margin-bottom: 8px;
+}
+
+.task-card p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.task-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.badge {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.high {
+    background: #ffe1df;
+    color: #c0392b;
+}
+
+.medium {
+    background: #fff2cc;
+    color: #9a7200;
+}
+
+.low {
+    background: #dcf8e6;
+    color: #188344;
+}
+
+.difficulty {
+    background: #e8eaf6;
+    color: #3f51b5;
 }
 
 .task-card button {
-    margin-top: 10px;
-    margin-right: 5px;
-    padding: 6px 12px;
+    margin-top: 8px;
+    margin-right: 7px;
+    padding: 8px 13px;
     border: none;
-    border-radius: 4px;
+    border-radius: 6px;
     cursor: pointer;
 }
 
-/* Friends Section */
+.complete-button {
+    background: #2ecc71;
+    color: white;
+}
+
+.delete-button {
+    background: #e74c3c;
+    color: white;
+}
+
+.breakdown-button {
+    background: #9b59b6;
+    color: white;
+}
+
+
+/* =====================================================
+   SUBTASK DISPLAY
+===================================================== */
+
+.subtask-list {
+    margin-top: 12px;
+    padding: 10px;
+    background: white;
+    border-radius: 7px;
+}
+
+.subtask-item {
+    display: flex;
+    gap: 8px;
+    padding: 5px;
+}
+
+.subtask-item.completed {
+    text-decoration: line-through;
+    color: #888;
+}
+
+
+/* =====================================================
+   SMART SCHEDULE
+===================================================== */
+
+.schedule-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8f9fa;
+    border-left: 5px solid #9b59b6;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+.schedule-score {
+    font-weight: bold;
+    color: #9b59b6;
+}
+
+
+/* =====================================================
+   FRIENDS
+===================================================== */
+
 .friend-form {
     display: flex;
     gap: 10px;
@@ -182,19 +500,22 @@ form button[type="submit"] {
 
 .friend-form input {
     flex: 1;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
 }
 
 .friend-form button {
-    background-color: #3498db;
+    background: #3498db;
     color: white;
     border: none;
     padding: 12px 18px;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
 }
 
 .friend-card {
-    background-color: #f8f9fa;
+    background: #f8f9fa;
     border: 1px solid #ddd;
     padding: 15px;
     border-radius: 8px;
@@ -204,9 +525,8 @@ form button[type="submit"] {
     align-items: center;
 }
 
-.friend-card button,
-.room-card button {
-    background-color: #e74c3c;
+.friend-card button {
+    background: #e74c3c;
     color: white;
     border: none;
     padding: 8px 12px;
@@ -214,7 +534,49 @@ form button[type="submit"] {
     cursor: pointer;
 }
 
-/* Study Rooms Section */
+
+/* =====================================================
+   GROUPS
+===================================================== */
+
+.purple-button {
+    background: #9b59b6;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.group-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #9b59b6;
+    margin-bottom: 12px;
+}
+
+.group-progress {
+    margin-top: 12px;
+}
+
+.group-progress-bar {
+    height: 8px;
+    background: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.group-progress-fill {
+    height: 100%;
+    background: #9b59b6;
+}
+
+
+/* =====================================================
+   STUDY ROOMS
+===================================================== */
+
 .room-actions {
     display: flex;
     gap: 15px;
@@ -223,11 +585,11 @@ form button[type="submit"] {
 }
 
 #createRoomButton {
-    background-color: #9b59b6;
+    background: #9b59b6;
     color: white;
     border: none;
     padding: 12px 18px;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
 }
 
@@ -236,24 +598,312 @@ form button[type="submit"] {
     gap: 10px;
 }
 
+.join-room input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+}
+
 #joinRoomButton {
-    background-color: #2ecc71;
+    background: #2ecc71;
     color: white;
     border: none;
     padding: 12px 18px;
-    border-radius: 6px;
+    border-radius: 7px;
     cursor: pointer;
 }
 
 .room-card {
-    background-color: #f8f9fa;
+    background: #f8f9fa;
     border: 1px solid #ddd;
     padding: 20px;
     border-radius: 10px;
     margin-bottom: 15px;
 }
 
+.room-status {
+    color: #2ecc71;
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   FOCUS MODE
+===================================================== */
+
+.focus-container {
+    text-align: center;
+    padding: 30px;
+}
+
+.timer-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 12px solid #3498db;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.timer-circle span {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.focus-controls {
+    margin-top: 25px;
+}
+
+.focus-controls button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+#startTimer {
+    background: #2ecc71;
+    color: white;
+}
+
+#pauseTimer {
+    background: #f39c12;
+    color: white;
+}
+
+#resetTimer {
+    background: #e74c3c;
+    color: white;
+}
+
+
+/* =====================================================
+   ANALYTICS
+===================================================== */
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.analytics-card {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.bar {
+    height: 20px;
+    background: #ddd;
+    border-radius: 20px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0;
+    background: #3498db;
+    transition: 0.5s;
+}
+
+#completionPercentage {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+#insightsList {
+    padding-left: 20px;
+}
+
+#insightsList li {
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   LEADERBOARD
+===================================================== */
+
+.leader-card {
+    display: flex;
+    justify-content: space-between;
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   NOTIFICATION
+===================================================== */
+
+.notification {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #2c3e50;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none;
+    transition: 0.3s;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
 .no-task {
     color: #888;
     font-style: italic;
+    padding: 10px 0;
+}
+
+
+/* =====================================================
+   DARK MODE
+===================================================== */
+
+body.dark {
+    background: #151b23;
+    color: #ecf0f1;
+}
+
+body.dark .card,
+body.dark .dashboard-card,
+body.dark .task-form-section,
+body.dark .task-list-section {
+    background: #1e2733;
+    color: #ecf0f1;
+}
+
+body.dark .task-card,
+body.dark .friend-card,
+body.dark .room-card,
+body.dark .group-card,
+body.dark .analytics-card,
+body.dark .leader-card,
+body.dark .schedule-card {
+    background: #263241;
+    border-color: #3b4858;
+}
+
+body.dark form input,
+body.dark form textarea,
+body.dark form select,
+body.dark #taskFilter {
+    background: #263241;
+    color: white;
+    border-color: #465463;
+}
+
+body.dark .smart-recommendation {
+    background: #24384c;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+}
+/* Fix Hadoop Analytics dashboard layout */
+#hadoopAnalytics {
+    margin-left: 280px;
+    width: calc(100% - 300px);
+    box-sizing: border-box;
+    padding: 24px;
+}
+
+#hadoopAnalytics .analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#hadoopAnalytics .analytics-card {
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 768px) {
+    #hadoopAnalytics {
+        margin-left: 0;
+        width: 100%;
+        padding: 16px;
+    }
+
+    #hadoopAnalytics .analytics-grid {
+        grid-template-columns: 1fr;
+    }
 }

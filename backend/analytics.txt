@@ -1,0 +1,7 @@
+category:Study	1
+completed_subtasks	0
+pending_tasks	1
+priority:Low	1
+total_duration_minutes	30
+total_subtasks	1
+total_tasks	1

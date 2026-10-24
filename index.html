@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,240 +5,866 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>TaskFlow - Smart Task Management System</title>
+    <title>TaskFlow - Smart Student Productivity System</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <!-- Sidebar -->
-        <aside class="sidebar">
+    <!-- ================= SIDEBAR ================= -->
 
-            <h1 class="logo">TaskFlow</h1>
+    <aside class="sidebar">
 
-            <nav>
-                <a href="#dashboard" class="active">Dashboard</a>
-                <a href="#tasks">My Tasks</a>
-                <a href="#friends">Friends</a>
-                <a href="#rooms">Study Rooms</a>
-                <a href="#add-task">Add Task</a>
-            </nav>
+        <h1 class="logo">TaskFlow</h1>
 
-        </aside>
+        <p class="sidebar-subtitle">
+            Smart Student Productivity
+        </p>
+
+        <nav>
+
+            <a href="#dashboard" class="active">🏠 Dashboard</a>
+            <a href="#tasks">📋 My Tasks</a>
+            <a href="#calendar">📅 Smart Schedule</a>
+            <a href="#friends">👥 Friends</a>
+            <a href="#groups">👨‍👩‍👧 Study Groups</a>
+            <a href="#rooms">📚 Study Rooms</a>
+            <a href="#focus">⏱ Focus Mode</a>
+            <a href="#analytics">📊 Analytics</a>
+            <a href="#leaderboard">🏆 Leaderboard</a>
+            <a href="#add-task">➕ Add Task</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <button id="themeButton">
+                🌙 Dark Mode
+            </button>
+
+        </div>
+
+    </aside>
 
 
-        <!-- Main Content -->
-        <main class="main-content">
+    <!-- ================= MAIN CONTENT ================= -->
 
-            <!-- Dashboard -->
-            <section id="dashboard">
-
-                <header>
-                    <div>
-                        <h2>My Dashboard</h2>
-                        <p>Manage your tasks efficiently</p>
-                    </div>
-
-                    <button id="addTaskButton">+ Add New Task</button>
-                </header>
+    <main class="main-content">
 
 
-                <!-- Statistics -->
-                <section class="stats">
+        <!-- ================= DASHBOARD ================= -->
 
-                    <div class="card">
-                        <h3>Total Tasks</h3>
-                        <p id="totalTasks">0</p>
-                    </div>
+        <section id="dashboard">
 
-                    <div class="card">
-                        <h3>Completed</h3>
-                        <p id="completedTasks">0</p>
-                    </div>
+            <header>
 
-                    <div class="card">
-                        <h3>Pending</h3>
-                        <p id="pendingTasks">0</p>
-                    </div>
+                <div>
 
-                    <div class="card">
-                        <h3>Study Rooms</h3>
-                        <p id="totalRooms">0</p>
-                    </div>
+                    <h2>
+                        Good Evening 👋
+                    </h2>
 
-                </section>
+                    <p>
+                        Let's make today productive.
+                    </p>
+
+                </div>
+
+                <button id="addTaskButton">
+                    + Add New Task
+                </button>
+
+            </header>
+
+
+            <!-- STATISTICS -->
+
+            <section class="stats">
+
+                <div class="card">
+
+                    <h3>Total Tasks</h3>
+
+                    <p id="totalTasks">0</p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Completed</h3>
+
+                    <p id="completedTasks">0</p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Pending</h3>
+
+                    <p id="pendingTasks">0</p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Study Hours</h3>
+
+                    <p id="studyHours">0h</p>
+
+                </div>
 
             </section>
 
 
-            <!-- Add Task -->
-            <section id="add-task" class="task-form-section">
+            <!-- PRODUCTIVITY OVERVIEW -->
 
-                <h2>Create New Task</h2>
-
-                <form id="taskForm">
-
-                    <input
-                        type="text"
-                        id="taskTitle"
-                        placeholder="Enter task title"
-                        required
-                    >
-
-                    <textarea
-                        id="taskDescription"
-                        placeholder="Enter task description"
-                    ></textarea>
+            <section class="dashboard-grid">
 
 
-                    <div class="form-row">
+                <div class="dashboard-card">
 
-                        <div>
-                            <label for="taskDate">Due Date</label>
-                            <input type="date" id="taskDate" required>
-                        </div>
+                    <h3>⚡ Productivity Score</h3>
 
-                        <div>
-                            <label for="taskPriority">Priority</label>
+                    <div class="score-circle">
 
-                            <select id="taskPriority">
-                                <option value="Low">Low</option>
-                                <option value="Medium">Medium</option>
-                                <option value="High">High</option>
-                            </select>
-                        </div>
+                        <span id="productivityScore">
+                            0
+                        </span>
 
-                        <div>
-                            <label for="taskCategory">Category</label>
+                        <small>/100</small>
 
-                            <select id="taskCategory">
-                                <option value="Personal">Personal</option>
-                                <option value="Study">Study</option>
-                                <option value="Work">Work</option>
-                                <option value="Other">Other</option>
-                            </select>
+                    </div>
+
+                    <p id="scoreMessage">
+                        Start completing tasks to improve your score.
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <h3>🔥 Current Streak</h3>
+
+                    <div class="big-number">
+
+                        <span id="streakCount">
+                            0
+                        </span>
+
+                        days
+
+                    </div>
+
+                    <p>
+                        Keep going! Don't break your streak.
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <h3>⭐ Experience</h3>
+
+                    <div class="big-number">
+
+                        Level
+                        <span id="userLevel">
+                            1
+                        </span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div
+                            id="xpProgress"
+                            class="progress-fill">
                         </div>
 
                     </div>
 
+                    <p id="xpText">
+                        0 / 100 XP
+                    </p>
 
-                    <!-- Assign Task -->
+                </div>
+
+            </section>
+
+
+            <!-- SMART RECOMMENDATION -->
+
+            <section class="smart-recommendation">
+
+                <div>
+
+                    <span class="recommendation-icon">
+                        💡
+                    </span>
+
+                </div>
+
+                <div>
+
+                    <h3>Smart Recommendation</h3>
+
+                    <p id="smartRecommendation">
+
+                        Add some tasks and TaskFlow will generate
+                        personalized recommendations.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- TODAY'S TASKS -->
+
+            <section class="dashboard-card">
+
+                <div class="section-header">
+
+                    <h3>
+                        🎯 Today's Priority Tasks
+                    </h3>
+
+                    <a href="#tasks">
+                        View All
+                    </a>
+
+                </div>
+
+                <div id="todayTasks">
+
+                    <p class="no-task">
+                        No priority tasks for today.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- ================= ADD TASK ================= -->
+
+        <section id="add-task" class="task-form-section">
+
+            <h2>Create Smart Task</h2>
+
+            <p class="section-description">
+                Add details so TaskFlow can intelligently prioritize
+                and schedule your task.
+            </p>
+
+
+            <form id="taskForm">
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    placeholder="Task title"
+                    required
+                >
+
+
+                <textarea
+                    id="taskDescription"
+                    placeholder="Describe your task..."
+                ></textarea>
+
+
+                <div class="form-row">
+
+
                     <div>
 
-                        <label for="taskFriend">Assign Task To</label>
+                        <label>Due Date</label>
 
-                        <select id="taskFriend">
+                        <input
+                            type="date"
+                            id="taskDate"
+                            required
+                        >
 
-                            <option value="Myself">Myself</option>
+                    </div>
+
+
+                    <div>
+
+                        <label>Priority</label>
+
+                        <select id="taskPriority">
+
+                            <option value="Low">
+                                Low
+                            </option>
+
+                            <option value="Medium">
+                                Medium
+                            </option>
+
+                            <option value="High">
+                                High
+                            </option>
 
                         </select>
 
                     </div>
 
 
-                    <button type="submit">Create Task</button>
+                    <div>
 
-                </form>
+                        <label>Category</label>
 
-            </section>
+                        <select id="taskCategory">
 
+                            <option value="Study">
+                                Study
+                            </option>
 
-            <!-- My Tasks -->
-            <section id="tasks" class="task-list-section">
+                            <option value="Personal">
+                                Personal
+                            </option>
 
-                <h2>My Tasks</h2>
+                            <option value="Work">
+                                Work
+                            </option>
 
-                <div id="taskList">
+                            <option value="Other">
+                                Other
+                            </option>
 
-                    <p class="no-task">
-                        No tasks added yet.
-                    </p>
+                        </select>
 
-                </div>
-
-            </section>
-
-
-            <!-- Friends -->
-            <section id="friends" class="task-list-section">
-
-                <h2>Friends</h2>
-
-                <div class="friend-form">
-
-                    <input
-                        type="text"
-                        id="friendName"
-                        placeholder="Enter friend's name"
-                    >
-
-                    <button id="addFriendButton">
-                        + Add Friend
-                    </button>
-
-                </div>
+                    </div>
 
 
-                <div id="friendList">
+                    <div>
 
-                    <p class="no-task">
-                        No friends added yet.
-                    </p>
+                        <label>Difficulty</label>
 
-                </div>
+                        <select id="taskDifficulty">
 
-            </section>
+                            <option value="Easy">
+                                Easy
+                            </option>
 
+                            <option value="Medium">
+                                Medium
+                            </option>
 
-            <!-- Study Rooms -->
-            <section id="rooms" class="task-list-section">
+                            <option value="Hard">
+                                Hard
+                            </option>
 
-                <h2>Study Rooms</h2>
-
-                <div class="room-actions">
-
-                    <button id="createRoomButton">
-                        + Create Study Room
-                    </button>
-
-                    <div class="join-room">
-
-                        <input
-                            type="text"
-                            id="roomCode"
-                            placeholder="Enter room code"
-                        >
-
-                        <button id="joinRoomButton">
-                            Join Room
-                        </button>
+                        </select>
 
                     </div>
 
                 </div>
 
 
-                <div id="roomList">
+                <div class="form-row">
 
-                    <p class="no-task">
-                        No study rooms created yet.
+
+                    <div>
+
+                        <label>
+                            Estimated Time (minutes)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="taskDuration"
+                            min="15"
+                            value="30"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label>
+                            Assign Task To
+                        </label>
+
+                        <select id="taskFriend">
+
+                            <option value="Myself">
+                                Myself
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SUBTASKS -->
+
+                <div>
+
+                    <label>
+                        Subtasks
+                    </label>
+
+                    <div id="subtaskContainer">
+
+                        <div class="subtask-input">
+
+                            <input
+                                type="text"
+                                class="subtask"
+                                placeholder="Enter a subtask"
+                            >
+
+                            <button
+                                type="button"
+                                onclick="removeSubtask(this)"
+                            >
+                                ×
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="addSubtaskButton"
+                    >
+                        + Add Subtask
+                    </button>
+
+                </div>
+
+
+                <button type="submit">
+                    🚀 Create Smart Task
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- ================= MY TASKS ================= -->
+
+        <section id="tasks" class="task-list-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>My Tasks</h2>
+
+                    <p class="section-description">
+                        Manage and track your work.
                     </p>
 
                 </div>
 
-            </section>
 
-        </main>
+                <select id="taskFilter">
 
+                    <option value="all">
+                        All Tasks
+                    </option>
+
+                    <option value="pending">
+                        Pending
+                    </option>
+
+                    <option value="completed">
+                        Completed
+                    </option>
+
+                    <option value="high">
+                        High Priority
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div id="taskList">
+
+                <p class="no-task">
+                    No tasks added yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SMART SCHEDULE ================= -->
+
+        <section id="calendar" class="task-list-section">
+
+            <h2>📅 Smart Schedule</h2>
+
+            <p class="section-description">
+                TaskFlow automatically ranks your upcoming work.
+            </p>
+
+            <div id="scheduleList">
+
+                <p class="no-task">
+                    Create tasks to generate your smart schedule.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FRIENDS ================= -->
+
+        <section id="friends" class="task-list-section">
+
+            <h2>👥 Friends</h2>
+
+            <div class="friend-form">
+
+                <input
+                    type="text"
+                    id="friendName"
+                    placeholder="Enter friend's name"
+                >
+
+                <button id="addFriendButton">
+                    + Add Friend
+                </button>
+
+            </div>
+
+
+            <div id="friendList">
+
+                <p class="no-task">
+                    No friends added yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= GROUPS ================= -->
+
+        <section id="groups" class="task-list-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>👨‍👩‍👧 Study Groups</h2>
+
+                    <p class="section-description">
+                        Work together and achieve shared goals.
+                    </p>
+
+                </div>
+
+                <button
+                    id="createGroupButton"
+                    class="purple-button"
+                >
+                    + Create Group
+                </button>
+
+            </div>
+
+
+            <div id="groupList">
+
+                <p class="no-task">
+                    No study groups yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STUDY ROOMS ================= -->
+
+        <section id="rooms" class="task-list-section">
+
+            <h2>📚 Study Rooms</h2>
+
+            <p class="section-description">
+                Focus together with your friends.
+            </p>
+
+
+            <div class="room-actions">
+
+                <button id="createRoomButton">
+                    + Create Study Room
+                </button>
+
+
+                <div class="join-room">
+
+                    <input
+                        type="text"
+                        id="roomCode"
+                        placeholder="Enter room code"
+                    >
+
+                    <button id="joinRoomButton">
+                        Join Room
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="roomList">
+
+                <p class="no-task">
+                    No study rooms created yet.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FOCUS MODE ================= -->
+
+        <section id="focus" class="task-list-section">
+
+            <h2>⏱ Focus Mode</h2>
+
+            <p class="section-description">
+                Use Pomodoro sessions to improve concentration.
+            </p>
+
+
+            <div class="focus-container">
+
+                <div class="timer-circle">
+
+                    <span id="timer">
+                        25:00
+                    </span>
+
+                </div>
+
+
+                <div class="focus-controls">
+
+                    <button id="startTimer">
+                        Start
+                    </button>
+
+                    <button id="pauseTimer">
+                        Pause
+                    </button>
+
+                    <button id="resetTimer">
+                        Reset
+                    </button>
+
+                </div>
+
+
+                <p id="focusStatus">
+                    Ready to focus.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section id="analytics" class="task-list-section">
+
+            <h2>📊 Productivity Analytics</h2>
+
+            <div class="analytics-grid">
+
+
+                <div class="analytics-card">
+
+                    <h3>Task Completion</h3>
+
+                    <div class="bar-chart">
+
+                        <div>
+                            <span>Completed</span>
+
+                            <div class="bar">
+
+                                <div
+                                    id="completionBar"
+                                    class="bar-fill">
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <p id="completionPercentage">
+                        0%
+                    </p>
+
+                </div>
+
+
+                <div class="analytics-card">
+
+                    <h3>Productivity Insights</h3>
+
+                    <ul id="insightsList">
+
+                        <li>
+                            Complete tasks to generate insights.
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= LEADERBOARD ================= -->
+
+        <section id="leaderboard" class="task-list-section">
+
+            <h2>🏆 Leaderboard</h2>
+
+            <p class="section-description">
+                Compete with your friends and stay motivated.
+            </p>
+
+
+            <div id="leaderboardList">
+
+                <div class="leader-card">
+
+                    <span>🥇 Rahul</span>
+
+                    <strong>1250 XP</strong>
+
+                </div>
+
+
+                <div class="leader-card">
+
+                    <span>🥈 You</span>
+
+                    <strong id="leaderXP">
+                        0 XP
+                    </strong>
+
+                </div>
+
+
+                <div class="leader-card">
+
+                    <span>🥉 Priya</span>
+
+                    <strong>890 XP</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<!-- NOTIFICATION -->
+
+<div id="notification" class="notification">
+
+    <span id="notificationText"></span>
+
+</div>
+
+
+<script src="script.js"></script>
+
+<!-- Hadoop Analytics Dashboard -->
+<section id="hadoopAnalytics" class="hadoop-analytics">
+    <h2>TaskFlow Productivity Analytics</h2>
+    <p>Insights powered by Hadoop MapReduce</p>
+
+    <div class="analytics-grid">
+        <div class="analytics-card">
+            <h3>Total Tasks</h3>
+            <p id="analyticsTotalTasks">—</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Completed Tasks</h3>
+            <p id="analyticsCompletedTasks">—</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Pending Tasks</h3>
+            <p id="analyticsPendingTasks">—</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Total Duration</h3>
+            <p id="analyticsDuration">—</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Total Subtasks</h3>
+            <p id="analyticsSubtasks">—</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Completed Subtasks</h3>
+            <p id="analyticsCompletedSubtasks">—</p>
+        </div>
     </div>
 
+    <div class="analytics-details">
+        <h3>Tasks by Category</h3>
+        <div id="analyticsCategories">Loading...</div>
 
-    <script src="script.js"></script>
+        <h3>Tasks by Priority</h3>
+        <div id="analyticsPriorities">Loading...</div>
 
+        <p id="analyticsStatus">Loading analytics...</p>
+    </div>
+</section>
 </body>
 
 </html>
-```
